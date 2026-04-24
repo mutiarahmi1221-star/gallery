@@ -1,0 +1,18 @@
+# node modules
+node_modules/
+
+# environment variables (PENTING)
+.env
+
+# uploads (foto dari bot)
+uploads/
+
+# logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# optional: cache
+.cache/

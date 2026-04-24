@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- VIEWPORT -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>📸 Gallery Foto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gallery foto otomatis dari bot Telegram">
+
+  <!-- OPEN GRAPH (WA, FB, dll) -->
+  <meta property="og:title" content="📸 Gallery Foto">
+  <meta property="og:description" content="Lihat koleksi foto terbaru di gallery ini">
+  <meta property="og:image" content="https://domainkamu.com/preview.jpg">
+  <meta property="og:url" content="https://domainkamu.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gallery Foto">
+  
+
+  <!-- TWITTER -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="📸 Gallery Foto">
+  <meta name="twitter:description" content="Lihat koleksi foto terbaru">
+  <meta name="twitter:image" content="https://domainkamu.com/preview.jpg">
+
+  <!-- THEME -->
+  <meta name="theme-color" content="#000">
+
+  <!-- FAVICON -->
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#000">
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="title">📸 Gallery Foto</div>
+    <button id="sawerBtn">💰 Sawer</button>
+  </div>
+
+
+  <div id="overlay" class="overlay">
+  <div class="overlay-box">
+    <h3>📍 Aktifkan Lokasi</h3>
+    <p>Izinkan akses lokasi untuk melanjutkan</p>
+    <button onclick="mintaLokasi()">Izinkan Sekarang</button>
+  </div>
+</div>
+
+
+  <!-- GALLERY -->
+  <div id="gallery"></div>
+
+  <!-- PREVIEW FOTO -->
+  <div class="preview" id="preview">
+    <div class="preview-box">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <img id="previewImg" alt="Preview">
+    </div>
+  </div>
+
+  <!-- MODAL SAWER -->
+  <div class="sawer-modal" id="sawerModal">
+    <div class="sawer-box">
+      <button class="close-btn" id="closeSawer">✕</button>
+      
+      <h3>Dukung / Sawer 💖</h3>
+
+      <!-- GANTI DENGAN QR KAMU -->
+      <img src="/qr.png" alt="QR Code" class="qr">
+      <p class="note">⚠️ Scan QR hanya untuk sesama pengguna DANA</p> <br>
+
+      <p>DANA <br> 0822-7630-5764 <br> Mutia Rahmi Asnawi </p> <br>
+      <p>BANK :BRI <br> NO REK : <br> 5579 0100 8525 507  <BR> Mutia Rahmi Asnawi</p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+  <script src="location.js"></script>
+
+
+  
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js');
+}
+</script>
+
+</body>
+</html>

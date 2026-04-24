@@ -1,0 +1,286 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  z-index: 1000;
+  border-bottom: 1px solid #222;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* tombol sawer */
+.navbar button {
+  background: #22c55e;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* ================= GALLERY ================= */
+#gallery {
+  margin-top: 60px; /* biar tidak ketutup navbar */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 5px;
+}
+
+/* FOTO */
+#gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+/* hover */
+#gallery img:hover {
+  transform: scale(1.03);
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  #gallery {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ================= PREVIEW FOTO ================= */
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+  animation: fadeBg 0.2s ease;
+}
+
+.preview-box {
+  position: relative;
+  background: #111;
+  padding: 10px;
+  border-radius: 12px;
+  max-width: 90%;
+  max-height: 80%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  animation: zoomIn 0.2s ease;
+}
+
+.preview-box img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* tombol close (preview & sawer) */
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* hover close */
+.close-btn:hover {
+  background: rgba(255,0,0,0.7);
+}
+
+/* ================= SAWER MODAL ================= */
+.sawer-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+}
+
+.sawer-box {
+  position: relative;
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  width: 80%;
+  max-width: 300px;
+  animation: zoomIn 0.2s ease;
+}
+
+.sawer-box h3 {
+  margin-bottom: 10px;
+}
+
+/* QR */
+.qr {
+  width: 150px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+/* ================= ANIMASI ================= */
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeBg {
+  from {
+    background: rgba(0,0,0,0);
+  }
+  to {
+    background: rgba(0,0,0,0.7);
+  }
+}
+
+
+
+/* NOTE (keterangan QR) */
+.note {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  text-align: center;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* OVERLAY BLOCK */
+/* OVERLAY LEBIH RINGAN */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.25); /* lebih terang */
+  backdrop-filter: blur(2px); /* blur ringan saja */
+
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOX */
+.overlay-box {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  width: 80%;
+  max-width: 300px;
+}
+
+.overlay-box button {
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #22c55e;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+
+/* blok klik */
+.overlay-active #gallery {
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.install-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
